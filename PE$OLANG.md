@@ -12,7 +12,7 @@ This is useful for situations where a cheaper, preliminary evaluation is carried
 ```
 $:
 IF isValid(ref) THEN getValue(ref) {
-    doSomething;
+    doSomething:;
 }
 
 // --  ---  --  ---  --
