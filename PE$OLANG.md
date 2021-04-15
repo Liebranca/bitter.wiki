@@ -73,6 +73,6 @@ $: FOR<char*> c, buff(0, 10) { *c="$"; }
 C: for(char* c=buff+0; c<buff+10; c++) { *c="$"; }
 ```
 
-What happens here is the loop variable becomes a pointer rather than an index; you then loop through the elements themselves. And just with a regular loop, you can utilize different values for _start_, _stop_ and _step_ to determine a subsection of the array.
+What happens here is the loop variable becomes a pointer rather than an index; you then loop through the elements themselves. And just like with a regular loop, you can utilize different values for _start_, _stop_ and _step_ to determine a subsection of the array.
 
 Putting all of this together, the syntax can be used to write the exact same old C loops in a less verbose way.
