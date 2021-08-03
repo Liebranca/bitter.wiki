@@ -1,6 +1,6 @@
 ### ARG,(=) NOTATION
 
-Determines 'any number of args'; is either ptr to first arg or `NULL`
+Determines 'any number of args' or `,(=N)` where `N` is maximum number. `,(=)` by itself is either ptr to first arg or `NULL`
 
 #
 
