@@ -1,13 +1,19 @@
+### ARG,(=) NOTATION
+
+Determines 'any number of args'; is either ptr to first arg or `NULL`
+
+#
+
 ### IF/THEN
 
-The IF/THEN syntax can be used to reduce curly brace clutter, which I've always found annoying.
+The IF/THEN syntax can be used to reduce curly brace clutter, which I've always found annoying
 
 ```
 $: IF expression0 THEN expression1 { call: args; }
 C: if(expression0) { if(expression1) { call(args); } }
 ```
 
-This is useful for situations where a cheaper, preliminary evaluation is carried out first to avoid wasting time on the full check; e.g. when checking collision against the spherical bounds first and only then running the more expensive point-by-point functions. IF/THEN is also how you reduce the hadouken levels of indentation required by certain dummy blocks of code; like checking if a reference is valid before trying to access it.
+This is useful for situations where a cheaper, preliminary evaluation is carried out first to avoid wasting time on the full check; e.g. when checking collision against the spherical bounds first and only then running the more expensive point-by-point functions. IF/THEN is also how you reduce the hadouken levels of indentation required by certain dummy blocks of code; like checking if a reference is valid before trying to access it
 
 ```
 $:
@@ -25,15 +31,15 @@ if(isValid(ref)) {
 }
 ```
 
-You can chain these multiple times, though if going over three you probably should rethink your approach.
+You can chain these multiple times, though if going over three you probably should rethink your approach
 
 
-***
+#
 
 
 ### FOR
 
-The alternative loop syntax FOR\<TYPE\> VAR, [_ARRAY_](START, [_STOP, END_]) is nothing more than a fancy-pants way of writting a C-style for loop; it simply constructs the loop declaration with the arguments provided.
+The alternative loop syntax FOR\<TYPE\> VAR, [_ARRAY_](START, [_STOP, END_]) is nothing more than a fancy-pants way of writting a C-style for loop; it simply constructs the loop declaration with the arguments provided
 
 ```
 $: FOR<int> x, (10) { y++; }
@@ -73,6 +79,6 @@ $: FOR<char*> c, buff(0, 10) { *c="$"; }
 C: for(char* c=buff+0; c<buff+10; c++) { *c="$"; }
 ```
 
-What happens here is the loop variable becomes a pointer rather than an index; you then loop through the elements themselves. And just like with a regular loop, you can utilize different values for _start_, _stop_ and _step_ to determine a subsection of the array.
+What happens here is the loop variable becomes a pointer rather than an index; you then loop through the elements themselves. And just like with a regular loop, you can utilize different values for _start_, _stop_ and _step_ to determine a subsection of the array
 
-Putting all of this together, the syntax can be used to write the exact same old C loops in a less verbose way.
+Putting all of this together, the syntax can be used to write the exact same old C loops in a less verbose way
