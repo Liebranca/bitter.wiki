@@ -1,9 +1,3 @@
-### ARG,(=) NOTATION
-
-Determines 'any number of args' or `,(=N)` where `N` is maximum number. `,(=)` by itself is either ptr to first arg or `NULL`
-
-#
-
 ### IF/THEN
 
 The IF/THEN syntax can be used to reduce curly brace clutter, which I've always found annoying
@@ -82,3 +76,48 @@ C: for(char* c=buff+0; c<buff+10; c++) { *c="$"; }
 What happens here is the loop variable becomes a pointer rather than an index; you then loop through the elements themselves. And just like with a regular loop, you can utilize different values for _start_, _stop_ and _step_ to determine a subsection of the array
 
 Putting all of this together, the syntax can be used to write the exact same old C loops in a less verbose way
+
+#
+
+### X,(=N) NOTATION
+
+Comma by itself means 'another item'; another item followed by a parenthesis means that item must be explained. For that end, there's the following shortcuts:
+
+* `,(=)` first block
+* `,(*)` current block
+* `,(!)` last block
+>
+* `,(=N)` first block N times
+* `,(*N)` current block N times
+* `,(!N)` last block N times
+>
+* `,(=>N)` N blocks from start
+* `,(*>N)` N blocks from current
+* `,(!>N)` N blocks from end
+
+So, take the line:
+
+```
+iarr4 a v 0,(*3); // {0,0,0,0};
+```
+
+That will copy the value specified before the comma three times. But then:
+
+```
+iarr4 a 0, 1,(=2); // {0,1,0,0};
+```
+
+Will copy the *first* specified value two times. And then:
+
+```
+iarr6 a 1,(!4), 0; // {1,0,0,0,0,0}
+```
+
+Would copy from the *last*  specified value four times.
+
+A more elaborate example:
+
+```
+iarr4 a 25, 335,(*)-7,(*)+18; // {25, 335, 335-7, (335-7)+18};
+iarr4 b 25, 335,(*)-7,(=>1)+18; // {25, 335, 335-7, 335+18};
+```
