@@ -121,3 +121,44 @@ A more elaborate example:
 iarr4 a 25, 335,(*)-7,(*)+18; // {25, 335, 335-7, (335-7)+18};
 iarr4 b 25, 335,(*)-7,(=>1)+18; // {25, 335, 335-7, 335+18};
 ```
+
+#
+
+### $:#;> ESCAPE BLOCKS
+
+The tell-tale sign of a pesolang file as well as it's namesake is the use of these nifty little blocks. They originated out of a necessity for a escape sequence that was unambiguous in respects to it's scope, and also out of a necessity for a sequence one could simply not mess up on accident.
+
+What this necessity entails is that both the opening and closing segments are both different from each other and, most importantly, a combination of two characters one would not use together anywhere else.
+
+Text within the escape block is interpreted differently depending on it's contents. Whitespace is rendered meaningless, and therefore a block like such
+
+```
+str s "\
+$:                ;>aligned,\
+$: ;>unaligned\
+";
+```
+
+Would give you the string `aligned,unaligned\0`; the escaped blocks are entirely discarded. However,
+
+```
+int x 25;
+str s "x is $:x as int;>";
+```
+
+Spits out `x is 25\0`. The format `var as <type>` is utilized to define the desired repr for our variable; this translation though is not performed until an intermediate call to `SCPX` is made before printing. When the desired effect is for strings to translate any given values at the time of declaration, escape blocks can also be used to hand out such instructions to the interpreter.
+
+```
+$:%TRSCPX;>
+
+int x 25;
+str s "x is $:x as int;>";
+
+$:/TRSCPX;>
+```
+
+Here, the modulo `%` and forward slash `/` operators are used to turn `TRSCPX` on and off: what this does is tell the interpreter that any escape block translations are to be done immediately in-place, rather than *lazily* whenever `CALOUT` is invoked.
+
+This has limitations: the escape sequence is lost, for one, and the values required for the translation must be known **at the time of declaration**. But this also means that any values required for translating the string do not need to be remembered by `LNAMES` if they happen to go out of scope before the string does.
+
+As an added bonus, function calls and goto statements can also be embedded in strings by using escape blocks. This does however mean that an additional load on `LNAMES` for any function pointers and arguments is required for the eventual execution of the commands, so it should be used sparingly.
